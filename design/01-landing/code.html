@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pinsite — Turn your Google Maps listing into a real website</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#F6F4EF",
+            surface: "#FDFCFA",
+            "surface-container": "#F4F1EA",
+            "surface-container-low": "#EFECE4",
+            "surface-container-high": "#E8E4DA",
+            "surface-container-highest": "#E2DDD5",
+            "surface-container-lowest": "#FDFCFA",
+            "on-background": "#141C24",
+            "on-surface": "#141C24",
+            "on-surface-variant": "#4B5563",
+            primary: "#0F766E",
+            "primary-container": "#E6F4F1",
+            "on-primary": "#FFFFFF",
+            "on-primary-container": "#0B554F",
+            outline: "#9CA3AF",
+            "outline-variant": "#E2DDD5",
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background font-body text-on-background antialiased selection:bg-primary/20 selection:text-primary">
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-[#FDFCFA]/90 backdrop-blur-md border-b border-[#E2DDD5]">
+<div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-[22px]">location_on</span>
+</div>
+<span class="font-headline font-bold text-xl text-on-surface tracking-tight">Pinsite</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#how-it-works">How it works</a>
+<a class="hover:text-primary transition-colors" href="#categories">Categories</a>
+<a class="hover:text-primary transition-colors" href="#examples">Examples</a>
+<a class="hover:text-primary transition-colors" href="#pricing">Pricing</a>
+<a class="hover:text-primary transition-colors" href="#faq">FAQ</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="hidden sm:inline-flex text-sm font-medium text-on-surface-variant hover:text-on-surface px-3 py-2" href="#sign-in">Sign in</a>
+<a class="bg-primary text-on-primary px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-sm" href="#build">Build my site</a>
+</div>
+</div>
+</header>
+<main class="w-full pt-20">
+<!-- Hero Section -->
+<section class="relative px-6 lg:px-12 pt-16 pb-24 overflow-hidden border-b border-[#E2DDD5]">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Column -->
+<div class="lg:col-span-7 flex flex-col items-start space-y-6">
+<div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+            INSTANT WEB PRESENCE
+          </div>
+<h1 class="font-headline font-extrabold text-4xl sm:text-5xl lg:text-6xl text-on-surface tracking-tight leading-[1.1]">
+            Your Google Maps listing, turned into a real website.
+          </h1>
+<p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+            Real Google Places photos, hours, and reviews become a live site in seconds. Zero coding required, always synced with your business profile.
+          </p>
+<!-- Input Bar -->
+<div class="w-full max-w-xl bg-surface border border-[#E2DDD5] p-2 rounded-2xl shadow-sm flex flex-col sm:flex-row gap-2" id="build">
+<div class="flex-1 flex items-center px-3 gap-3">
+<span class="material-symbols-outlined text-outline">link</span>
+<input class="w-full bg-transparent border-none outline-none text-sm text-on-surface placeholder:text-outline focus:ring-0" placeholder="Paste Google Maps link or business name..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+              Build my site
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-6 text-xs font-medium text-on-surface-variant pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Real Google data only</span>
+</div>
+<span class="text-[#E2DDD5]">•</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span>No fake reviews</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Pairing -->
+<div class="lg:col-span-5 relative">
+<div class="relative w-full aspect-square bg-surface border border-[#E2DDD5] rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-sm">
+<!-- Mock Map Pin Card (Top) -->
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-4 rounded-2xl shadow-sm z-10 flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<div class="font-headline font-bold text-sm text-on-surface">Blue Bottle Coffee</div>
+<div class="text-xs text-on-surface-variant">4.8 ★ (420 reviews) • Cafe</div>
+</div>
+</div>
+<!-- Transition Icon -->
+<div class="self-center z-10 w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">south</span>
+</div>
+<!-- Mock Website Frame (Bottom) -->
+<div class="bg-surface-container-lowest border border-[#E2DDD5] rounded-2xl shadow-sm overflow-hidden z-10">
+<div class="bg-surface-container px-4 py-2.5 flex items-center gap-2 border-b border-[#E2DDD5]">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-[#E2DDD5]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#E2DDD5]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#E2DDD5]"></div>
+</div>
+<div class="bg-surface px-3 py-0.5 rounded text-[11px] text-on-surface-variant font-mono flex-1 truncate border border-[#E2DDD5]">pinsite.app/s/blue-bottle</div>
+</div>
+<div class="h-32 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuAM17uZ3crU1QwtGiYCdDyJezK-c-T08FgZ2bu1bQwHm-gBh9hA72JMtpxoIMuOrN7IDedQrWu9VHM_NtO5X_WV0s3BqCCuZzPz0GY4Og1HaKcVdj00YBzTohdHmH_uFmu4uHZAqBfvHpXNyRyW2dsCKn_nd3F1WLjx6-eAqdLZgWp3t6t8CV1EsVET6s-mcpEUc6lWC39lw0SoVKSfnKGDz73pup-g7Ty6zeH8zc')"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Compact 3-Step Strip -->
+<section class="py-16 bg-surface border-b border-[#E2DDD5] px-6 lg:px-12" id="how-it-works">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex items-start gap-4 p-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0 font-headline font-bold text-sm">01</div>
+<div>
+<h3 class="font-headline font-bold text-base text-on-surface mb-1">Connect link</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Drop your Google Maps URL or look up your business profile instantly.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0 font-headline font-bold text-sm">02</div>
+<div>
+<h3 class="font-headline font-bold text-base text-on-surface mb-1">Generate site</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Our engine structures your photos, hours, and reviews into a gorgeous layout.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0 font-headline font-bold text-sm">03</div>
+<div>
+<h3 class="font-headline font-bold text-base text-on-surface mb-1">Edit &amp; publish</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Tweak colors or content, then launch your custom domain in one click.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Side-by-Side Comparison -->
+<section class="py-24 px-6 lg:px-12 max-w-7xl mx-auto w-full border-b border-[#E2DDD5]">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<h2 class="font-headline font-extrabold text-3xl sm:text-4xl text-on-surface mb-4">From cluttered card to clean conversion</h2>
+<p class="text-base text-on-surface-variant">See how Pinsite transforms standard map listings into professional web destinations.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Unformatted Google Maps Card -->
+<div class="bg-surface border border-[#E2DDD5] p-6 rounded-3xl flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<span class="text-xs font-semibold uppercase tracking-wider text-outline">Unformatted Maps Card</span>
+<span class="material-symbols-outlined text-outline">map</span>
+</div>
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl space-y-4">
+<div class="flex gap-4">
+<div class="w-16 h-16 bg-surface-container rounded-xl bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtIG8gpqIiZPxuGNqerfYhCEukkITkxTnJa3IkZPq8zwXynhMPJgOs4_d22wuiyjhAWSF91vzFi4jh0dLbWgCKLeyQMxZW-NMfRmr6RhDnEadnjU_oU7sauEDQdIGYO-J7CcE3Isrqy0YhRD18S50W_HWoJyB7x8VeKMrSC3_BxXQYXHnVNS8VukruK4lY8YEca5Q3Vph_3SGcmmiWcpWmQ2b_P-3MvICzSFOy_XPr')"></div>
+<div>
+<h4 class="font-headline font-bold text-base text-on-surface">Apex Fitness Studio</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">4.2 ★ (84 reviews)</p>
+<p class="text-xs text-outline mt-1">Closed ⋅ Opens 6 AM Mon</p>
+</div>
+</div>
+<div class="text-xs text-on-surface-variant border-t border-[#E2DDD5] pt-3">
+              124 Market St, San Francisco, CA • <span class="text-primary underline font-medium">Website</span> • <span class="text-primary underline font-medium">Directions</span>
+</div>
+</div>
+</div>
+<!-- Structured Pinsite Business Page -->
+<div class="bg-primary-container/40 border border-primary/20 p-6 rounded-3xl flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">Structured Pinsite Page</span>
+<span class="material-symbols-outlined text-primary">web</span>
+</div>
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl space-y-4 shadow-sm">
+<div class="flex justify-between items-center">
+<span class="font-headline font-bold text-base text-on-surface">Apex Fitness</span>
+<span class="bg-primary text-on-primary text-xs font-semibold px-3 py-1 rounded-full shadow-sm">Book Class</span>
+</div>
+<div class="h-28 rounded-xl bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAlq1ek1JSGT7VJdeduBKbZrLustpkopNbTbiYywbm70YBWPhcKZTuH_kkEelKszqgaLFB42t7uf7XEZ7-wtNKed758tI7oaCJzgkrTmGYFPhEmJFPpv2T22GXcGrWkkgrMythOjNIJqhdB6YXHTYUVenR0ddUJxZQRzZ-Ahw4DKtvKuQyWIPl3yJ0tQDcBvDiCvf5UNaV_0CzmQ9eWFrPKJZGWIvswFAs1sCwkJ_ng')"></div>
+<div class="text-xs text-on-surface-variant leading-relaxed">
+              Join our expert-led sessions. Fully synced with your live schedule and verified Google reviews.
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Styles Showcase -->
+<section class="py-24 bg-surface border-b border-[#E2DDD5] px-6 lg:px-12" id="categories">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<h2 class="font-headline font-extrabold text-3xl sm:text-4xl text-on-surface mb-4">Tailored for every industry</h2>
+<p class="text-base text-on-surface-variant">Optimized layouts designed specifically for your business type.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl shadow-sm hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 p-3 bg-primary-container rounded-xl inline-block">restaurant</span>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2">Restaurants &amp; Cafes</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Highlight menus, operating hours, and customer food photography effortlessly.</p>
+<div class="h-32 rounded-xl bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDR2vv9stA4KDCS0MRP9VD5fCskdbmIawZD3V0WcNfMiMGCXU9Ou9t07d5fRXp53yaiWl3saFxZJ1A2bOo2FPuGPxjLtju62doTwJrBOPvpplnG_OS4VlilKZ3ETUeOydwqdqBanPcnMb4bqbngEzL2Bu5WBwb5Eeu3K5fDYl4YyUciTYCLf2ys9m3-RsIloCsoyjHuGr3UIV5_Om89KKaTWU8EBcDnNFVUCWPvojN5')"></div>
+</div>
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl shadow-sm hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 p-3 bg-primary-container rounded-xl inline-block">hotel</span>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2">Hotels &amp; Stays</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Showcase room amenities, location highlights, and direct booking links.</p>
+<div class="h-32 rounded-xl bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALa1SLpJtF9Zt53GVdOztSwz8iN67_R_KNT2NKyHPwVEtjx14ZZ-TfkAKuDPYx9hYie8mPZBz8v5-oSqWMqQO-TBpc6PviTfI6zlTWXjoV9JuAm1rJ4slahuS4b5p_ffUScTlthNSFUBBJvaiJ9oq6a18Q5mqP9lH37d0JhLu9lzqmAYl9e59JAIBKUs-n1iMf5T3gvowOxzhA1yKXOC7Cd9CEO9WznOaWIt5VFTjB')"></div>
+</div>
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl shadow-sm hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 p-3 bg-primary-container rounded-xl inline-block">spa</span>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2">Salons &amp; Spas</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Display service menus, staff profiles, and client transformations.</p>
+<div class="h-32 rounded-xl bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjsYA8X66k4pf1FrNHvJuGsylkaNEoitdk1scm46hrXsCJqpZKnkRsdeDG0AMj6vRYamV7NFKPjWAT_oxw8T4U6fPfam0TbkkDFMmmraF3ISvAtgG3-LDCg4ltIIVnvw6q7-hmsE5w-EkVcnBKqqX1-t2M0Utk60teZRfYTcrRFro8XD8TgVF3jguFmZxRwW5j1npGK3WZgFcwiM1QLJq4CiopDXUYdukuKwnPsBSn')"></div>
+</div>
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl shadow-sm hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 p-3 bg-primary-container rounded-xl inline-block">local_hospital</span>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2">Clinics &amp; Healthcare</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Build instant trust with verified reviews, credentials, and easy booking.</p>
+<div class="h-32 rounded-xl bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7hVl1yFgDS6GLe8vg7oxwn3V_59WMDjxpZqCYZYt3RKxFf04_puulk9IvDGlVxmwNr1U6ryXsQEjuh-BxMcaYMw0VjyABRVfMD00GcP3aS-sh-7SC5SFYhzEkDd3NrTgAeiDeOGU2r6d5H7-B0PudFjcwVUzTQsPDS6JInmiKPZp2eSbBZ-HL03opiVxA6_BViO_u0XW2jJsyWi1NdYwf8XBOrUlxc9Uh0qd3qoBG')"></div>
+</div>
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl shadow-sm hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 p-3 bg-primary-container rounded-xl inline-block">fitness_center</span>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2">Gyms &amp; Fitness</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Promote class schedules, trainer rosters, and membership signups.</p>
+<div class="h-32 rounded-xl bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXwDlQ6SbZE_9rOPSK91XjiwTjWGEk7PZW4jN_vJdPEOnR8WCILgyo-QfXsXhWG0YLGHJbVOVE9wZqsFnZ-dqLtEce5jduNUC6tejhXLNsGvm-1lhHhFGL7PvfmBp2gql2G1oivGg8wfvXtCFtB5HedFxNyRR02I4SDajLdCUMAuYtF-NCZeGeVjABcDcrF-X0_rJZWYhOU951-v2kdpPJSmq5YkMee0o9dAEKd122')"></div>
+</div>
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-6 rounded-2xl shadow-sm hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 p-3 bg-primary-container rounded-xl inline-block">handyman</span>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-2">Home Services</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Showcase past projects, service areas, and fast quote requests.</p>
+<div class="h-32 rounded-xl bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6lh_y9zSEZ23D8UFe-p_ACHv49-bxvDsMLohF2rYr3U4I_QW1GjZ3CSuskhxEVw9hu7Zy46ybmrKMRza5XopHTP7hoAVHr8pC7k3GWPeM3A0ERODpwAy5C3eadSC4KLHeuEXQU5N_IC6QG4oYD2WM2GLIozgioVg8lTMg0yXTp9B291n8K661PiYw5d8CDe4d9SjVwuu8Tp-j1QsZBR9ywevctMkIY0JR3U5CFBRr')"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Example Generated Sites -->
+<section class="py-24 px-6 lg:px-12 max-w-7xl mx-auto w-full border-b border-[#E2DDD5]" id="examples">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<h2 class="font-headline font-extrabold text-3xl sm:text-4xl text-on-surface mb-4">Live examples built in seconds</h2>
+<p class="text-base text-on-surface-variant">Click any preview to test live functionality.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Example 1 -->
+<div class="bg-surface border border-[#E2DDD5] rounded-3xl overflow-hidden shadow-sm flex flex-col">
+<div class="bg-surface-container px-4 py-3 flex items-center justify-between border-b border-[#E2DDD5]">
+<span class="text-xs text-on-surface-variant font-mono">pinsite.app/s/roastery</span>
+<span class="material-symbols-outlined text-outline text-[16px]">open_in_new</span>
+</div>
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6m05XVQmjTLmbISYNpy0BUHuyaThqW_yHQK_psvIwI5iZ5MGezyHVe8IwZFP5vj2Rw33I7qHNJcqJbhj_ZL3XdxZtT61ZQbrlD-pzpvcIe1PbR0qN3kqRDolt0r8r9XIHvyEH4F_e4BYk8G7XhD5h1f0V0KfsCyRuID_Ml85nOfkTZo9-mSGbvdk2rfur_Y8kh-HLJv1BTaxrF9ddM_9DhWHuQgfcpjyeAKhCUpBy')"></div>
+<div class="p-6 flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-1">District Roasters</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Specialty coffee house &amp; micro-roastery in Seattle.</p>
+</div>
+<div class="flex items-center justify-between text-xs text-outline border-t border-[#E2DDD5] pt-4">
+<span class="font-medium text-on-surface-variant">4.9 ★ (312 reviews)</span>
+<span class="text-primary font-semibold">View Site →</span>
+</div>
+</div>
+</div>
+<!-- Example 2 -->
+<div class="bg-surface border border-[#E2DDD5] rounded-3xl overflow-hidden shadow-sm flex flex-col">
+<div class="bg-surface-container px-4 py-3 flex items-center justify-between border-b border-[#E2DDD5]">
+<span class="text-xs text-on-surface-variant font-mono">pinsite.app/s/lumen-spa</span>
+<span class="material-symbols-outlined text-outline text-[16px]">open_in_new</span>
+</div>
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfdMAAUKEWYW71Hwqq-5yq1z7ly-esPXy5OzufZyfQ719vzCgw66za4YhbLJP--UIadJzpK82nPH5-tTSRJ-rINKQui0xlYyxgIKEKszkj0aImWCK5mTWFu57CEt2MHEI3i8boE8ICBvy9nr73jvt3tT771bE1qtrnf20g14XksmdGmSk8FQcgjMa_H8nnNclX2Em4le2oONSfk0IqeFiCc4W3Av-AufoMahstcsnz')"></div>
+<div class="p-6 flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-1">Lumen Day Spa</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Holistic wellness therapies and restorative skin care.</p>
+</div>
+<div class="flex items-center justify-between text-xs text-outline border-t border-[#E2DDD5] pt-4">
+<span class="font-medium text-on-surface-variant">5.0 ★ (189 reviews)</span>
+<span class="text-primary font-semibold">View Site →</span>
+</div>
+</div>
+</div>
+<!-- Example 3 -->
+<div class="bg-surface border border-[#E2DDD5] rounded-3xl overflow-hidden shadow-sm flex flex-col">
+<div class="bg-surface-container px-4 py-3 flex items-center justify-between border-b border-[#E2DDD5]">
+<span class="text-xs text-on-surface-variant font-mono">pinsite.app/s/apex-cut</span>
+<span class="material-symbols-outlined text-outline text-[16px]">open_in_new</span>
+</div>
+<div class="h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtx3me5gep6JM32OS0JJHu8UIIBvIvxXA0OKDoFou23ALHyXun4J9ctb-F-TfPXYKUo4F2pdT_clBS2KhmUQEU4WpWrzJ0AxXiTUp0KexWSNjCW6VyCNKlWJlrU_3OEy2sU863-vdcWVs-Rr19qdRryhkHBPo8lnYYMsAGsa4TaIbSGXjfNUxDvXoxtOlVjuUb6Ry6O5L6r-0sEzzqgg81Iv_cMAVg6iQpUYY5hyoW')"></div>
+<div class="p-6 flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface mb-1">Apex Barbershop</h3>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">Classic cuts, hot towel shaves, and modern styling.</p>
+</div>
+<div class="flex items-center justify-between text-xs text-outline border-t border-[#E2DDD5] pt-4">
+<span class="font-medium text-on-surface-variant">4.8 ★ (540 reviews)</span>
+<span class="text-primary font-semibold">View Site →</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transparent 3-Tier Pricing -->
+<section class="py-24 bg-surface border-b border-[#E2DDD5] px-6 lg:px-12" id="pricing">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<h2 class="font-headline font-extrabold text-3xl sm:text-4xl text-on-surface mb-4">Simple, transparent pricing</h2>
+<p class="text-base text-on-surface-variant">Choose the plan that fits your business presence.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+<!-- Free Tier -->
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-8 rounded-3xl shadow-sm flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2">Free</h3>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Essential site generated straight from your map listing.</p>
+<div class="font-headline font-extrabold text-4xl text-on-surface mb-6">$0 <span class="text-sm font-normal text-outline">/ month</span></div>
+<ul class="space-y-3.5 text-sm text-on-surface-variant mb-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>pinsite.app subdomain</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Auto-synced hours &amp; reviews</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Mobile responsive layout</span>
+</li>
+</ul>
+</div>
+<button class="w-full bg-surface-container border border-[#E2DDD5] text-on-surface py-3.5 rounded-xl text-sm font-semibold hover:bg-surface-container-high transition-colors cursor-pointer">Get Started Free</button>
+</div>
+<!-- Starter Tier -->
+<div class="bg-surface-container-lowest border-2 border-primary p-8 rounded-3xl shadow-md flex flex-col justify-between relative">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-xs font-semibold uppercase tracking-wider shadow-sm">Most Popular</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2">Starter</h3>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Custom domain support and advanced styling controls.</p>
+<div class="font-headline font-extrabold text-4xl text-on-surface mb-6">$15 <span class="text-sm font-normal text-outline">/ month</span></div>
+<ul class="space-y-3.5 text-sm text-on-surface-variant mb-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Custom domain connection</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Remove Pinsite branding</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Advanced color &amp; font themes</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Priority Google sync</span>
+</li>
+</ul>
+</div>
+<button class="w-full bg-primary text-on-primary py-3.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors cursor-pointer shadow-sm">Start 14-Day Trial</button>
+</div>
+<!-- Growth Tier -->
+<div class="bg-surface-container-lowest border border-[#E2DDD5] p-8 rounded-3xl shadow-sm flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2">Growth</h3>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Multi-location management and advanced conversion tools.</p>
+<div class="font-headline font-extrabold text-4xl text-on-surface mb-6">$49 <span class="text-sm font-normal text-outline">/ month</span></div>
+<ul class="space-y-3.5 text-sm text-on-surface-variant mb-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Up to 5 business locations</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Lead capture forms &amp; bookings</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Analytics &amp; visitor insights</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+<span>Dedicated support</span>
+</li>
+</ul>
+</div>
+<button class="w-full bg-surface-container border border-[#E2DDD5] text-on-surface py-3.5 rounded-xl text-sm font-semibold hover:bg-surface-container-high transition-colors cursor-pointer">Upgrade to Growth</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Compact 5-Item FAQ Accordion -->
+<section class="py-24 px-6 lg:px-12 max-w-4xl mx-auto w-full border-b border-[#E2DDD5]" id="faq">
+<div class="text-center mb-16">
+<h2 class="font-headline font-extrabold text-3xl sm:text-4xl text-on-surface mb-4">Frequently asked questions</h2>
+<p class="text-base text-on-surface-variant">Everything you need to know about setting up Pinsite.</p>
+</div>
+<div class="space-y-4">
+<details class="bg-surface border border-[#E2DDD5] p-6 rounded-2xl shadow-sm group">
+<summary class="flex justify-between items-center font-headline font-bold text-base text-on-surface cursor-pointer list-none">
+<span>How does Pinsite get my business information?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<p class="text-sm text-on-surface-variant mt-4 leading-relaxed">We connect directly with official Google Places data to fetch your photos, reviews, business hours, address, and contact details instantly.</p>
+</details>
+<details class="bg-surface border border-[#E2DDD5] p-6 rounded-2xl shadow-sm group">
+<summary class="flex justify-between items-center font-headline font-bold text-base text-on-surface cursor-pointer list-none">
+<span>Do I need any technical or coding skills?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<p class="text-sm text-on-surface-variant mt-4 leading-relaxed">None at all! Pinsite is entirely automated. You simply paste your Google Maps link and your website is built instantly.</p>
+</details>
+<details class="bg-surface border border-[#E2DDD5] p-6 rounded-2xl shadow-sm group">
+<summary class="flex justify-between items-center font-headline font-bold text-base text-on-surface cursor-pointer list-none">
+<span>What happens if my hours or reviews change on Google?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<p class="text-sm text-on-surface-variant mt-4 leading-relaxed">Your Pinsite website automatically syncs with your Google Business Profile, so any updates are reflected live immediately.</p>
+</details>
+<details class="bg-surface border border-[#E2DDD5] p-6 rounded-2xl shadow-sm group">
+<summary class="flex justify-between items-center font-headline font-bold text-base text-on-surface cursor-pointer list-none">
+<span>Can I use my own custom domain name?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<p class="text-sm text-on-surface-variant mt-4 leading-relaxed">Yes! Starter and Growth plans allow you to seamlessly connect your custom domain (e.g., www.mybusiness.com).</p>
+</details>
+<details class="bg-surface border border-[#E2DDD5] p-6 rounded-2xl shadow-sm group">
+<summary class="flex justify-between items-center font-headline font-bold text-base text-on-surface cursor-pointer list-none">
+<span>Can I edit the content after it's generated?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<p class="text-sm text-on-surface-variant mt-4 leading-relaxed">Absolutely. You have full control to customize colors, add custom sections, and adjust text anytime through your dashboard.</p>
+</details>
+</div>
+</section>
+<!-- Bottom Call to Action -->
+<section class="py-24 bg-primary text-on-primary px-6 lg:px-12 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1)_0,transparent_50%))] pointer-events-none"></div>
+<div class="max-w-3xl mx-auto relative z-10 space-y-8">
+<h2 class="font-headline font-extrabold text-3xl sm:text-4xl lg:text-5xl text-on-primary tracking-tight">Ready to turn your map listing into a real website?</h2>
+<p class="text-base text-white/80 max-w-xl mx-auto leading-relaxed">Join thousands of local businesses saving time and winning customers online.</p>
+<div class="w-full max-w-xl mx-auto bg-surface border border-[#E2DDD5] p-2 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-2">
+<div class="flex-1 flex items-center px-3 gap-3">
+<span class="material-symbols-outlined text-outline">link</span>
+<input class="w-full bg-transparent border-none outline-none text-sm text-on-surface placeholder:text-outline focus:ring-0" placeholder="Paste Google Maps link or business name..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all cursor-pointer shadow-sm">
+            Build my site
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface py-16 px-6 lg:px-12 border-t border-[#E2DDD5]">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<span class="font-headline font-bold text-lg text-on-surface">Pinsite</span>
+</div>
+<div class="text-sm text-on-surface-variant font-medium">
+        Built with Pinsite
+      </div>
+<div class="text-sm text-on-surface-variant">
+        © 2026 Pinsite. All rights reserved.
+      </div>
+</div>
+</footer>
+</body></html>

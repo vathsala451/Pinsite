@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary": "#ffffff", "surface-container-low": "#f2f4f6", "surface-variant": "#e0e3e5", "tertiary-fixed-dim": "#bcc9c6", "primary-container": "#0f766e", "error-container": "#ffdad6", "on-primary-fixed-variant": "#00504a", "surface-dim": "#d8dadc", "on-tertiary-fixed": "#121e1c", "outline-variant": "#bdc9c6", "surface": "#f7f9fb", "surface-bright": "#f7f9fb", "on-surface": "#191c1e", "primary-fixed-dim": "#80d5cb", "on-secondary-fixed-variant": "#3f465c", "error": "#ba1a1a", "primary-fixed": "#9cf2e8", "tertiary": "#485452", "inverse-surface": "#2d3133", "secondary-fixed-dim": "#bec6e0", "inverse-primary": "#80d5cb", "outline": "#6e7977", "on-secondary-container": "#5c647a", "on-error-container": "#93000a", "on-tertiary-container": "#e0edea", "tertiary-fixed": "#d8e5e2", "secondary-container": "#dae2fd", "on-secondary-fixed": "#131b2e", "surface-container-high": "#e6e8ea", "on-primary-container": "#a3faef", "on-primary": "#ffffff", "surface-container-highest": "#e0e3e5", "on-error": "#ffffff", "tertiary-container": "#606c6a", "surface-container-lowest": "#ffffff", "secondary": "#565e74", "surface-container": "#eceef0", "primary": "#005c55", "surface-tint": "#006a63", "on-secondary": "#ffffff", "on-tertiary-fixed-variant": "#3d4947", "secondary-fixed": "#dae2fd", "on-background": "#191c1e", "on-surface-variant": "#3e4947", "inverse-on-surface": "#eff1f3", "on-primary-fixed": "#00201d", "background": "#f7f9fb" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "2rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-md": "1rem", "gutter": "1.5rem", "space-sm": "0.5rem" }, "fontFamily": { "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "headline-xl": ["Plus Jakarta Sans"] }, "fontSize": { "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-3"><img alt="Pinsite Logo &amp; Brand Identity" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjWFwRhujCWUtQ4RMaL4hK--UqmoBLlL2oGhy2GQhKVlC7htXtGXtXaDhWYwTqfHhO7a2TBVP6poQtu0fAkvFEPOEZ1QR8W10iQkiXvJBq-yncZqPJr3atRG0I32mcONKEDn6ONEfJ8uVRfAtcsJ2nwuxlDDtA72zYeYrL4l3_NfqEpNieIOlT3vkaXRpY0_Vkg0cMod0KNlFxS0NhJvot3jARDnMoHclP6V72LXOv"/><span class="text-headline-sm font-headline-sm text-on-surface">Pinsite</span></div><nav class="hidden md:flex items-center gap-8" data-active-classes="text-primary font-bold"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How it works</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="categories" href="#">Categories</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-websites" href="#">My websites</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="sign-in" href="#">Sign in</a></nav><div class="flex items-center gap-4"><a class="bg-primary text-on-primary px-4 py-2 rounded-lg text-label-md font-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors" data-path="build-my-site" href="#">Build my site</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full bg-[#FAF7F2] text-[#1F3D36]">
+<!-- Sticky Business Header bar tailored for Veranda Heritage Stay -->
+<div class="sticky top-16 z-40 bg-[#FAF7F2]/90 backdrop-blur-md px-6 lg:px-12 py-4 flex items-center justify-between transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#B08D57] text-[24px]">verified</span>
+<div>
+<h2 class="font-headline-md text-headline-sm text-[#1F3D36]">Veranda Heritage Stay</h2>
+<div class="flex items-center gap-2 text-body-sm text-[#3E4947]">
+<span class="flex items-center text-[#B08D57]">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 0.5;">star</span>
+</span>
+<span class="font-bold">4.6</span>
+<span>(380 Google reviews)</span>
+<span class="hidden sm:inline">•</span>
+<span class="hidden sm:inline">Mysuru, Karnataka</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1F3D36] text-[#FAF7F2] hover:bg-[#1F3D36]/90 transition-colors text-label-md" href="tel:+919876543210">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span class="hidden sm:inline">Call</span>
+</a>
+<a class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#B08D57] text-[#FAF7F2] hover:bg-[#B08D57]/90 transition-colors text-label-md" href="https://maps.google.com/?q=Veranda+Heritage+Stay+Mysuru" target="_blank">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+<span class="hidden sm:inline">Directions</span>
+</a>
+</div>
+</div>
+<!-- Hero Section with Full-Bleed Courtyard Image & Floating Booking Bar -->
+<section class="relative w-full h-[85vh] min-h-[600px] flex items-end pb-16 justify-center px-6 lg:px-12 bg-cover bg-center" data-alt="A tranquil heritage courtyard in Mysuru with old stone pillars, tropical green potted plants, traditional Mangalore tiled roof edges, warm morning sunlight filtering through, and calm water feature in the center. Luxurious, serene, airy atmosphere in ivory and deep forest green tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABBQwj1lX5KG0lFGoN0sPIoQ2k8Zw_Lj7t083IYrzc0NMKU5uzzn_DZHmNmuJ-PMcQXjvtkWL4pVldZWkb4z6VNFJtCBMUNh3uHgoGDBmkq47oKUlMh1ifSCRJrDJ4AuqKk7G9kmGoMQdyQReRTAP7IkDd0thvGZNzMRt5I9HXNLpBJM4Z-osBTIwqKbwhRPZKTWOZCSeeOUsDc9cwAX1BObZ5sGY09vTLvkBSpVE-')">
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F3D36]/70 via-transparent to-black/20"></div>
+<div class="relative z-10 max-w-5xl w-full flex flex-col items-center text-center text-[#FAF7F2]">
+<span class="text-label-md tracking-widest uppercase mb-3 text-[#B08D57] bg-[#FAF7F2]/10 backdrop-blur-md px-4 py-1 rounded-full">Boutique Heritage Stay • Mysuru</span>
+<h1 class="font-headline-xl text-headline-xl sm:text-5xl lg:text-6xl font-normal mb-6 tracking-wide">Where Timeless Elegance Meets Modern Calm</h1>
+<p class="font-body-lg text-body-lg max-w-2xl mb-10 text-[#FAF7F2]/90 font-light">Experience the royal heritage of Mysuru wrapped in understated luxury, whispering fountains, and exceptional hospitality.</p>
+<!-- Floating Booking Bar -->
+<div class="w-full bg-[#FAF7F2] text-[#1F3D36] p-4 lg:p-6 rounded-xl shadow-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+<div class="flex flex-col text-left px-3 py-2 bg-surface-container-low rounded-lg">
+<label class="text-label-sm text-[#3E4947] uppercase tracking-wider mb-1">Check-in</label>
+<input class="bg-transparent font-headline-sm text-on-surface focus:outline-none cursor-pointer" type="date" value="2024-10-12"/>
+</div>
+<div class="flex flex-col text-left px-3 py-2 bg-surface-container-low rounded-lg">
+<label class="text-label-sm text-[#3E4947] uppercase tracking-wider mb-1">Check-out</label>
+<input class="bg-transparent font-headline-sm text-on-surface focus:outline-none cursor-pointer" type="date" value="2024-10-15"/>
+</div>
+<div class="flex flex-col text-left px-3 py-2 bg-surface-container-low rounded-lg">
+<label class="text-label-sm text-[#3E4947] uppercase tracking-wider mb-1">Guests</label>
+<select class="bg-transparent font-headline-sm text-on-surface focus:outline-none cursor-pointer">
+<option>2 Adults, 1 Room</option>
+<option>1 Adult, 1 Room</option>
+<option>Family (3-4 Guests)</option>
+<option>Suite Booking</option>
+</select>
+</div>
+<button class="w-full h-full bg-[#1F3D36] text-[#FAF7F2] py-4 rounded-lg font-label-md hover:bg-[#B08D57] transition-all flex items-center justify-center gap-2 shadow-md" onclick="alert('Redirecting to secure booking engine...')">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span>Check Availability</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Welcome Section -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 space-y-6">
+<span class="text-label-md text-[#B08D57] uppercase tracking-widest">A Sanctuary of Peace</span>
+<h2 class="font-headline-lg text-headline-lg text-[#1F3D36]">Rooted in history, crafted for effortless relaxation.</h2>
+<p class="font-body-lg text-body-lg text-[#3E4947] leading-relaxed">
+        Nestled in the cultural heart of Mysuru, Veranda Heritage Stay invites you to step back in time without compromising on contemporary comforts. Built around a sunlit central courtyard with vintage arches and antique furnishings, every corner whispers stories of royal legacy.
+      </p>
+<p class="font-body-md text-body-md text-[#3E4947] leading-relaxed">
+        Whether you are here to explore the magnificent Mysore Palace just minutes away, or seeking a quiet weekend retreat enveloped in aromatic garden air, our bespoke hospitality ensures you feel entirely at home.
+      </p>
+<div class="pt-4 flex items-center gap-8">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-[#B08D57]">12</h3>
+<p class="font-body-sm text-[#3E4947]">Heritage Suites</p>
+</div>
+<div class="w-px h-10 bg-[#B08D57]/30"></div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-[#B08D57]">100%</h3>
+<p class="font-body-sm text-[#3E4947]">Pure Organic Breakfast</p>
+</div>
+<div class="w-px h-10 bg-[#B08D57]/30"></div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-[#B08D57]">4.6</h3>
+<p class="font-body-sm text-[#3E4947]">Google Rating</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<div class="h-64 rounded-xl bg-cover bg-center shadow-lg" data-alt="Intimate seating nook inside a heritage suite with brass lamps, wooden carved windows, ivory linen cushions, and soft natural lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApXNBYi7oR0Ywj0ZdmCz1ugFO5FExXRrKGvwBfTeewOxKT3_pH-JcJFIApMSnmnMKblhq8rJWhu_i8w6BhvfjeYz15CCuEI9uo_6UlIauRBNf4y6RUY0WR-54xj88LqJnv6UEIhUXRsf-m5gNCZfIggNGyWge22QBM5ZiC7GUaBU8frGCwD29fvrhQtPYvljMvjCGmmhRSrl--Oratmmb5Xlp0KFOPFc6Ff0B5VTh0')"></div>
+<div class="h-40 rounded-xl bg-cover bg-center shadow-lg" data-alt="Handcrafted brass water pitcher and glass on an antique wooden side table with fresh mogra jasmine flowers." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDLhu4Ug4wImgjIn_6eWNZ1v_6mMTAKuLYeYvXGH357adhlhrjpTUDAnpB2UM2z3CDIJlBgohNNCyMDWoCmUS6FyX7H92yeTelTrK3VxYW2sfdl-RHzsEjogOAaF9aXekPpz0FCziTx0YG9CYcwW0luRkPOfpA3fQ6zuYivpopgBHPcaZ2A-Fj7lAgSxrGSXDSiqi12LqCDzXaU1XDaVPNVUS9oJoe_3cUq5OuN1cch')"></div>
+</div>
+<div class="space-y-4 pt-8">
+<div class="h-40 rounded-xl bg-cover bg-center shadow-lg" data-alt="Traditional south Indian breakfast spread served on banana leaf with steaming filter coffee in brass tumbler." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUiK_Wab7ZlOhbqZAbIcZTg3dVxxipST2OlY6ADnHg53k2P_xVK7Pef_9OylnXGa65djLZAE8Cl-GNUfWbWlVsJ72yxTDAhdEGWTIDHl4oGJ0tEEnHAsVZ2pW3k3AxVJ8q9KEcMJHAKc4UqdnRKGTaKwQs_eziO2XlUufjKRmmTZTN1f20ifAJ7uOkwJhyOdMg3t-DK3S8LL6c9HPojAeMZpTvjZeAqqrkkhabl3s2')"></div>
+<div class="h-64 rounded-xl bg-cover bg-center shadow-lg" data-alt="Veranda corridor overlooking the lush central courtyard with hanging ferns and polished Athangudi tiles." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBSvOA5mZYllMzkTValrL0XV-dORCf96tSxzyCM-mXO1cL1flWRzkzHONwPHaAk1_tH1Gc0ElnvK34NW6Z28X7-9Tdxe1GFPslk6m6CNKyQLbfz_628bK7sMGW-5qanfHGrudKVu5LznY6_bil4-iZGYuYlBQBcS3f5LQqxQ50MFODeas5ITCy8nu8EOmKCz1IwE9MaFg9SaXVe4od0m0LbDjiMioPyIU0H234YZ6ui')"></div>
+</div>
+</div>
+</section>
+<!-- Stay Highlights -->
+<section class="bg-surface-container-low py-20 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-label-md text-[#B08D57] uppercase tracking-widest">Thoughtful Amenities</span>
+<h2 class="font-headline-lg text-headline-lg text-[#1F3D36] mt-2">Designed for Comfort and Ease</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="bg-[#FAF7F2] p-8 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-[#1F3D36]/10 flex items-center justify-center text-[#1F3D36] mb-4">
+<span class="material-symbols-outlined text-[32px]">wifi</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-1">Free Wi-Fi</h3>
+<p class="font-body-sm text-[#3E4947]">High-speed fiber internet across all rooms and courtyards.</p>
+</div>
+<div class="bg-[#FAF7F2] p-8 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-[#1F3D36]/10 flex items-center justify-center text-[#1F3D36] mb-4">
+<span class="material-symbols-outlined text-[32px]">local_parking</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-1">Secure Parking</h3>
+<p class="font-body-sm text-[#3E4947]">On-site gated parking with EV charging availability.</p>
+</div>
+<div class="bg-[#FAF7F2] p-8 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-[#1F3D36]/10 flex items-center justify-center text-[#1F3D36] mb-4">
+<span class="material-symbols-outlined text-[32px]">restaurant</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-1">Breakfast Included</h3>
+<p class="font-body-sm text-[#3E4947]">Authentic Mysuru delicacies and continental spread daily.</p>
+</div>
+<div class="bg-[#FAF7F2] p-8 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-[#1F3D36]/10 flex items-center justify-center text-[#1F3D36] mb-4">
+<span class="material-symbols-outlined text-[32px]">ac_unit</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-1">Climate Control</h3>
+<p class="font-body-sm text-[#3E4947]">Silent air conditioning and natural cross-ventilation.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Photo Gallery -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+<div>
+<span class="text-label-md text-[#B08D57] uppercase tracking-widest">Visual Journey</span>
+<h2 class="font-headline-lg text-headline-lg text-[#1F3D36] mt-2">Glimpses of Veranda Heritage</h2>
+</div>
+<p class="font-body-md text-[#3E4947] max-w-md mt-4 md:mt-0">Every archway, handcrafted tile, and antique heirloom tells a unique story of South Indian heritage craftsmanship.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="h-96 rounded-xl bg-cover bg-center shadow-lg relative group overflow-hidden" data-alt="Grand heritage bedroom with four-poster rosewood bed, crisp ivory cotton sheets, antique wall mirrors, and brass reading lamps." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlQarUaJ4q2JlB_7FC4J-XIcyG0VuSK66KwLIgaDpaw1qxx50b2ud6KKD8YNaYpWDLmdpRCMBpd7lHPvKB324L-NBEhiIhSjhgwwzx7DgImaC2Nmfon9uY8QzB7kdD3Fxm7r6rgfvGapAAK8mVdo7yfhAM2VffmU_tB0fr0V0OHZd3-j19hYjjHOfD7q6lWcerI4fajZulKeEEWr8bX_DVY2-qAeNUjmducZuB6BQL')">
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F3D36]/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-[#FAF7F2] font-headline-sm">The Maharaja Suite</span>
+</div>
+</div>
+<div class="h-96 rounded-xl bg-cover bg-center shadow-lg relative group overflow-hidden" data-alt="Sunlit courtyard dining pavilion surrounded by terracotta pots, climbing ivy, and traditional brass hanging lanterns." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDXUT6SASy94vjLIYRddgERtIEQYi7dQzEyRTuVFvejPZT1RtU26zruksU53dm8lgkDt8yuzj_VRVZEcN6oZLEe3I6D-HYcDCJvJ3l2bgozf_HvzBwxfiMfrnHdreSj3qye_RXjImsP0cCMfOmfzPGltMfVFVbNaKsGBh1vPBtdk5k7p6rUKXUhgWsmBND0yg6LV6TjM-FxOv3Is-LeshMKgxkV-VgD9VACQP87j1z6')">
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F3D36]/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-[#FAF7F2] font-headline-sm">Courtyard Dining Pavilion</span>
+</div>
+</div>
+<div class="h-96 rounded-xl bg-cover bg-center shadow-lg relative group overflow-hidden" data-alt="Tranquil reading lounge with vintage cane armchairs, shelves filled with regional literature, and stained glass windows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6y9m5Vvh9jl9xtsu4drSbTHMTuHOQEAfyl6opbcTWpa4fijCP2FkussqeGloYiqkLiKFOU63iru2AYYr5i_V9dW0lsiSJvMa_RPJt0MV9Z6bFi7qshqMWsuEl55h86Gu7SkKfXf7pPEYhYaGvhbCtEe6dG6UGMXMSPiSA_8Hfht97iAVxjAHknZW0CC9raElJI47wSBiGynHoPtX7sqXKFgHqdH5BbU2Bmc8X8jPs')">
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F3D36]/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-[#FAF7F2] font-headline-sm">Heritage Library Lounge</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="bg-[#1F3D36] text-[#FAF7F2] py-24 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+<div>
+<span class="text-label-md text-[#B08D57] uppercase tracking-widest">Guest Testimonials</span>
+<h2 class="font-headline-lg text-headline-lg text-[#FAF7F2] mt-2">Loved by Travelers Worldwide</h2>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-3 bg-[#FAF7F2]/10 px-4 py-2 rounded-lg backdrop-blur-md">
+<span class="text-headline-sm text-[#B08D57]">4.6 / 5.0</span>
+<div class="text-body-sm text-[#FAF7F2]/80">Based on 380 Google Reviews</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-[#FAF7F2]/5 p-8 rounded-xl backdrop-blur-md border border-[#FAF7F2]/10 flex flex-col justify-between">
+<div>
+<div class="flex items-center text-[#B08D57] mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-[#FAF7F2]/90 mb-6">"An absolute hidden gem in Mysuru! The courtyard seating during morning coffee is magical. Impeccable cleanliness and extremely warm hosts."</p>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-[#FAF7F2]">Ananya Sharma</h4>
+<span class="font-body-sm text-[#B08D57]">Google Local Guide</span>
+</div>
+</div>
+<div class="bg-[#FAF7F2]/5 p-8 rounded-xl backdrop-blur-md border border-[#FAF7F2]/10 flex flex-col justify-between">
+<div>
+<div class="flex items-center text-[#B08D57] mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-[#FAF7F2]/90 mb-6">"Quiet, elegant, and steeped in authentic charm. Just a 5-minute drive to Mysore Palace yet wonderfully peaceful away from city bustle."</p>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-[#FAF7F2]">Marcus Vance</h4>
+<span class="font-body-sm text-[#B08D57]">Verified Guest</span>
+</div>
+</div>
+<div class="bg-[#FAF7F2]/5 p-8 rounded-xl backdrop-blur-md border border-[#FAF7F2]/10 flex flex-col justify-between">
+<div>
+<div class="flex items-center text-[#B08D57] mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0.5;">star</span>
+</div>
+<p class="font-body-md italic text-[#FAF7F2]/90 mb-6">"The breakfast is phenomenal—idlis melt in your mouth and the filter coffee is authentic South Indian perfection. Will return!"</p>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-[#FAF7F2]">Priya &amp; Karthik</h4>
+<span class="font-body-sm text-[#B08D57]">Google Review</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Location & Nearby Feel -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 space-y-6">
+<span class="text-label-md text-[#B08D57] uppercase tracking-widest">Neighborhood Guide</span>
+<h2 class="font-headline-lg text-headline-lg text-[#1F3D36]">Centrally Located, Serially Calm</h2>
+<p class="font-body-lg text-body-lg text-[#3E4947] leading-relaxed">
+        Situated in a quiet residential heritage lane, Veranda Heritage Stay puts you within easy reach of Mysuru’s most iconic landmarks while offering a peaceful sanctuary to retreat to.
+      </p>
+<div class="space-y-4 pt-2">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-[#B08D57]/10 flex items-center justify-center text-[#B08D57] shrink-0 mt-1">
+<span class="material-symbols-outlined text-[20px]">castle</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36]">Mysore Palace</h3>
+<p class="font-body-sm text-[#3E4947]">1.8 km (5 mins by auto or taxi)</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-[#B08D57]/10 flex items-center justify-center text-[#B08D57] shrink-0 mt-1">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36]">Devaraja Market</h3>
+<p class="font-body-sm text-[#3E4947]">2.4 km (Famous for spices, silk, and sandalwood)</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-[#B08D57]/10 flex items-center justify-center text-[#B08D57] shrink-0 mt-1">
+<span class="material-symbols-outlined text-[20px]">park</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36]">Chamundi Hill Steps &amp; Viewpoint</h3>
+<p class="font-body-sm text-[#3E4947]">10 km (Panoramic view of Mysuru city)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6">
+<div class="w-full h-[450px] rounded-xl shadow-xl bg-cover bg-center border border-[#B08D57]/20" data-location="Veranda Heritage Stay, Mysuru, Karnataka" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_t0Oyta8DhsYCUQ3hZlTBskD5VuGIwruVBUD49_mA4s28u3Zc6Xi5e24-Zi8iAmz9ky_gc9L6zt1iKX-R1QGEy6FkrnZ1TdUsgxo0LRQW1IggXvCDVnxkCbRCljqUzYZ2EhdIqDpuXXXFJEYZXwVDPqDRgKb8paAr0dc3eTJ0gT9WB0Jy1nOOwFpsQx6GjKV9_fWKpfgVmG1QcYcQR22TGFrHrM2vQ9QilCW-FYOF')"></div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="bg-surface-container-low py-24 px-6 lg:px-12">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-16">
+<span class="text-label-md text-[#B08D57] uppercase tracking-widest">Common Questions</span>
+<h2 class="font-headline-lg text-headline-lg text-[#1F3D36] mt-2">Check-in, Check-out &amp; Policies</h2>
+</div>
+<div class="space-y-6">
+<div class="bg-[#FAF7F2] p-6 rounded-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#B08D57]">schedule</span>
+            What are the check-in and check-out times?
+          </h3>
+<p class="font-body-md text-[#3E4947] pl-8">Standard check-in is from 2:00 PM onwards, and check-out is by 11:00 AM. Early check-in or late check-out can be requested subject to availability.</p>
+</div>
+<div class="bg-[#FAF7F2] p-6 rounded-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#B08D57]">badge</span>
+            What identification is required at check-in?
+          </h3>
+<p class="font-body-md text-[#3E4947] pl-8">All Indian citizens must present a valid government-issued photo ID (Aadhaar, PAN, Passport, or Driver's License). International guests must present a valid passport and visa.</p>
+</div>
+<div class="bg-[#FAF7F2] p-6 rounded-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#B08D57]">cancel</span>
+            What is the cancellation policy?
+          </h3>
+<p class="font-body-md text-[#3E4947] pl-8">We offer free cancellation up to 48 hours before your scheduled check-in date. Cancellations made within 48 hours will incur a one-night room charge.</p>
+</div>
+<div class="bg-[#FAF7F2] p-6 rounded-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-[#1F3D36] mb-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#B08D57]">pets</span>
+            Are pets allowed on the property?
+          </h3>
+<p class="font-body-md text-[#3E4947] pl-8">To maintain a calm and allergy-friendly environment for all guests, pets are currently not permitted at Veranda Heritage Stay.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 space-y-6">
+<span class="text-label-md text-[#B08D57] uppercase tracking-widest">Get in Touch</span>
+<h2 class="font-headline-lg text-headline-lg text-[#1F3D36]">Plan Your Heritage Getaway</h2>
+<p class="font-body-lg text-[#3E4947]">Have special dietary requirements, need airport transfer assistance, or planning an intimate family gathering? Reach out to our concierge.</p>
+<div class="space-y-4 pt-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-[#1F3D36] text-[#FAF7F2] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</div>
+<div>
+<div class="font-body-sm text-[#3E4947]">Phone / WhatsApp</div>
+<a class="font-headline-sm text-[#1F3D36] hover:text-[#B08D57] transition-colors" href="tel:+919876543210">+91 98765 43210</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-[#1F3D36] text-[#FAF7F2] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<div>
+<div class="font-body-sm text-[#3E4947]">Email Inquiry</div>
+<a class="font-headline-sm text-[#1F3D36] hover:text-[#B08D57] transition-colors" href="mailto:stay@verandaheritage.com">stay@verandaheritage.com</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-[#1F3D36] text-[#FAF7F2] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div>
+<div class="font-body-sm text-[#3E4947]">Address</div>
+<div class="font-headline-sm text-[#1F3D36]">#42, Heritage Lane, Vontikoppal, Mysuru - 570002</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 bg-surface-container-low p-8 lg:p-10 rounded-xl shadow-sm">
+<form class="space-y-6" onsubmit="event.preventDefault(); alert('Message sent successfully! We will contact you shortly.');">
+<div>
+<label class="block font-label-md text-[#1F3D36] mb-2">Your Name</label>
+<input class="w-full px-4 py-3 bg-[#FAF7F2] rounded-lg border border-[#B08D57]/30 focus:outline-none focus:border-[#1F3D36]" placeholder="Aarav Mehta" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-[#1F3D36] mb-2">Phone Number</label>
+<input class="w-full px-4 py-3 bg-[#FAF7F2] rounded-lg border border-[#B08D57]/30 focus:outline-none focus:border-[#1F3D36]" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<div>
+<label class="block font-label-md text-[#1F3D36] mb-2">Message or Special Request</label>
+<textarea class="w-full px-4 py-3 bg-[#FAF7F2] rounded-lg border border-[#B08D57]/30 focus:outline-none focus:border-[#1F3D36]" placeholder="I would like to inquire about booking the Maharaja suite for 3 nights..." required="" rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-[#1F3D36] text-[#FAF7F2] rounded-lg font-label-md hover:bg-[#B08D57] transition-colors shadow-md" type="submit">
+          Send Inquiry
+        </button>
+</form>
+</div>
+</section>
+<!-- Footer with prominent "Built with Pinsite" logo lockup -->
+<footer class="bg-[#1F3D36] text-[#FAF7F2] py-16 px-6 lg:px-12 border-t border-[#FAF7F2]/10">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#B08D57] text-[28px]">villa</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-[#FAF7F2]">Veranda Heritage Stay</span>
+<p class="font-body-sm text-[#FAF7F2]/70">Mysuru, Karnataka, India</p>
+</div>
+</div>
+<div class="flex items-center gap-6 text-body-sm text-[#FAF7F2]/80">
+<a class="hover:text-[#B08D57] transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-[#B08D57] transition-colors" href="#">Terms of Stay</a>
+<a class="hover:text-[#B08D57] transition-colors" href="#">Google Reviews (380)</a>
+</div>
+<!-- Prominent "Built with Pinsite" logo lockup -->
+<a class="flex items-center gap-2 bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 transition-colors px-4 py-2.5 rounded-full border border-[#FAF7F2]/20" href="#">
+<span class="material-symbols-outlined text-[18px] text-[#0f766e]">bolt</span>
+<span class="font-label-sm text-[#FAF7F2] tracking-wide">Built with <strong class="text-[#80d5cb] font-bold">Pinsite</strong></span>
+</a>
+</div>
+</footer>
+</div></main><footer class="w-full bg-surface-container-low py-12"><div class="max-w-7xl mx-auto px-6 lg:px-12 text-center text-on-surface-variant text-body-sm">© 2024 Pinsite. All rights reserved.</div></footer></body></html>

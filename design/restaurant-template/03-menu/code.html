@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface": "#fef8f7", "outline-variant": "#d2c4bf", "on-tertiary-fixed": "#1e1b15", "secondary": "#914d00", "surface-bright": "#fef8f7", "surface-container-low": "#f8f2f1", "primary-fixed": "#f3ded7", "inverse-primary": "#d6c2bc", "inverse-on-surface": "#f5efee", "tertiary-fixed": "#e8e2d8", "on-secondary-fixed": "#2f1500", "secondary-fixed": "#ffdcc3", "on-primary-fixed-variant": "#51443f", "surface-tint": "#6a5b56", "surface-container": "#f2edeb", "secondary-fixed-dim": "#ffb77d", "surface-dim": "#ded9d7", "tertiary-container": "#1e1b15", "surface-variant": "#e7e1e0", "primary": "#000000", "on-error": "#ffffff", "on-error-container": "#93000a", "surface-container-high": "#ede7e5", "outline": "#807571", "error": "#ba1a1a", "on-tertiary": "#ffffff", "on-background": "#1d1b1b", "tertiary-fixed-dim": "#ccc6bc", "on-secondary-fixed-variant": "#6e3900", "on-primary-container": "#91807a", "secondary-container": "#fc9430", "on-surface-variant": "#4e4541", "tertiary": "#000000", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "surface-container-highest": "#e7e1e0", "primary-container": "#241915", "inverse-surface": "#32302f", "on-surface": "#1d1b1b", "on-primary-fixed": "#241915", "error-container": "#ffdad6", "background": "#fef8f7", "on-tertiary-fixed-variant": "#4a463f", "on-tertiary-container": "#88837b", "on-secondary-container": "#663500", "primary-fixed-dim": "#d6c2bc" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "8px", "space-md": "16px", "gutter": "24px", "margin": "32px", "space-xs": "4px", "space-xl": "64px", "space-lg": "32px" }, "fontFamily": { "body-md": [ "Inter" ], "display-lg-mobile": [ "Playfair Display" ], "display-lg": [ "Playfair Display" ], "label-md": [ "Inter" ], "headline-lg": [ "Playfair Display" ], "headline-sm": [ "Playfair Display" ], "headline-lg-mobile": [ "Playfair Display" ], "body-lg": [ "Inter" ], "headline-md": [ "Playfair Display" ], "body-sm": [ "Inter" ], "label-sm": [ "Inter" ] }, "fontSize": { "body-md": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "display-lg-mobile": [ "36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "headline-lg-mobile": [ "26px", { "lineHeight": "32px", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "500" } ], "body-sm": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-[#1E1410]"><div class="h-[80px] max-w-7xl mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="Your Business Name Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWLUsPMsenogtfMrnu47ihBTlmk3kRXwMlLCwwI241vPofGw-GPj5RxeFwrX4qVjP6afhA8fhJJVuUlhVSrWMrRARL7cxFNgCKuF2jclMS8gYyGyBKyvXmxsrouv8i8iCLIhAGot72fTB0wOi3CAcMppj4oNpNJlhQ6jMFVheSx_UljtHvwokf-_8YEId2oYAmo99AdJOPJqX8JmRP2TBhZa56PIeeksYasoZJHaI"/><span class="text-headline-sm font-headline-md text-white tracking-tight">Your Business Name</span></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-white font-bold"><a aria-current="page" class="transition-colors text-white font-bold" data-path="home" href="#">Home</a><a class="text-body-md text-on-tertiary-container hover:text-white transition-colors" data-path="menu" href="#">Menu</a><a class="text-body-md text-on-tertiary-container hover:text-white transition-colors" data-path="gallery" href="#">Gallery</a><a class="text-body-md text-on-tertiary-container hover:text-white transition-colors" data-path="reviews" href="#">Reviews</a><a class="text-body-md text-on-tertiary-container hover:text-white transition-colors" data-path="about" href="#">About</a><a class="text-body-md text-on-tertiary-container hover:text-white transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="bg-[#F28C28] text-[#1E1410] px-space-md py-space-sm rounded-lg font-label-md hover:opacity-90 transition-opacity" href="#">Call to order</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-[80px] bg-surface"><div class="flex flex-col w-full bg-surface">
+<!-- Hero / Header Title Area -->
+<section class="w-full px-gutter pt-space-xl pb-space-lg max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="text-label-md uppercase text-secondary tracking-widest font-label-md">Artisanal Offerings</span>
+<h1 class="text-display-lg font-headline-lg text-on-surface">Our Menu</h1>
+</div>
+<p class="text-body-md text-on-surface-variant max-w-md">
+      Experience the authentic, time-honored flavors of South India, prepared with premium ingredients and traditional culinary mastery.
+    </p>
+</section>
+<!-- Sticky Category Tabs & Controls Bar -->
+<div class="sticky top-[80px] z-40 bg-surface/90 backdrop-blur-md w-full border-b border-transparent shadow-sm">
+<div class="max-w-7xl mx-auto px-gutter py-space-md flex flex-col md:flex-row items-center justify-between gap-space-md">
+<!-- Categories -->
+<div class="flex items-center gap-space-sm overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+<button class="cat-btn px-space-md py-space-sm rounded-full text-label-md transition-all bg-primary text-on-primary shadow-sm" data-category="Breakfast" onclick="filterCategory('Breakfast')">Breakfast</button>
+<button class="cat-btn px-space-md py-space-sm rounded-full text-label-md transition-all bg-surface-container hover:bg-surface-container-high text-on-surface" data-category="Meals" onclick="filterCategory('Meals')">Meals</button>
+<button class="cat-btn px-space-md py-space-sm rounded-full text-label-md transition-all bg-surface-container hover:bg-surface-container-high text-on-surface" data-category="Snacks" onclick="filterCategory('Snacks')">Snacks</button>
+<button class="cat-btn px-space-md py-space-sm rounded-full text-label-md transition-all bg-surface-container hover:bg-surface-container-high text-on-surface" data-category="Beverages" onclick="filterCategory('Beverages')">Beverages</button>
+</div>
+<!-- Search & Veg/Non-Veg Toggle -->
+<div class="flex items-center gap-space-md w-full md:w-auto justify-end">
+<div class="relative flex-1 md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container pl-10 pr-space-md py-2 rounded-xl text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary" id="menuSearch" oninput="filterDishes()" placeholder="Search dishes..." type="text"/>
+</div>
+<div class="flex items-center bg-surface-container p-1 rounded-xl">
+<button class="px-3 py-1 rounded-lg text-label-sm bg-primary text-on-primary transition-all" id="diet-all" onclick="setDietFilter('all')">All</button>
+<button class="px-3 py-1 rounded-lg text-label-sm text-on-surface hover:bg-surface-container-high transition-all flex items-center gap-1" id="diet-veg" onclick="setDietFilter('veg')"><span class="w-2 h-2 rounded-full bg-green-600"></span> Veg</button>
+<button class="px-3 py-1 rounded-lg text-label-sm text-on-surface hover:bg-surface-container-high transition-all flex items-center gap-1" id="diet-non-veg" onclick="setDietFilter('non-veg')"><span class="w-2 h-2 rounded-full bg-red-600"></span> Non-Veg</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Menu Grid Section -->
+<section class="w-full max-w-7xl mx-auto px-gutter py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg" id="dishGrid">
+<!-- Dish 1 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Breakfast" data-diet="veg" data-name="ghee roast dosa">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A crisp golden South Indian ghee roast dosa served on a banana leaf with coconut chutney and sambar in clay bowls, warm rustic lighting, macro food photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgBsM32ZbZOIPsIWR89EftjlGhvajCPaKk5ygh0qIqikoWoLKPSgfyDctsJBQxumxPuwPZ7DY0HJsDALJLpFc1uPPkDTYTSBYY41k4bKgD5290v-RURGDHLSg0kb5gGIG1SxqT_llqbuaA3UyD4MWY8yeX7vrB3xsvPTJC3PN-NVokXWVH8wIdfGFoakchLrmOkCtSG0al0zdzDGAnDLgQxswV_RDNmGmyhQJn784"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Ghee Roast Dosa</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$8.50</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Crispy fermented crepe roasted generously in rich country ghee, served with fresh chutneys.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Ghee Roast Dosa')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 2 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Breakfast" data-diet="veg" data-name="idli sambar">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Fluffy white steamed rice idlis submerged in aromatic lentil sambar and garnished with fresh coriander, wooden table setting, soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbcyL1a4FZv-KqnrrG33UtNCQ0aTVgzfEbTUj8CeeKzxsXAqcp2i-3dTW6JS-qdBd-ju2ANx6yTOZp15LTbJAmAoiYpDswDgsRj2PvX2yumEz-nvXjEsgF-b7HYTJfP41KAacj-9sl2_G05qNCiJ9EN9Hq_reVIYqF9TJmUDVBRsqBGCMmv2GrMVLFQzsxPLVZG7UpkSs_sZUXtVX0bh_CdHFeWR5vYQojdKLemH0"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Idli Sambar</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$6.00</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Soft, pillowy steamed rice cakes drenched in hot, spiced vegetable lentil stew.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Idli Sambar')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 3 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Breakfast" data-diet="veg" data-name="medu vada">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Golden brown crispy lentil vadas with a soft fluffy center, plated alongside coconut chutney and sambar, rustic artisan aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqt8pfRb71X8lmk63hpVFNoNC-kvv_NP_uX139OC_Pj5aYLODmpkhjCLtf_nQkPMMyIVbslRfvBDwW8ESxn4wmTveVP3-79_toVexAl67-il_x1VCBJzh0bIZCCS61VG-OkMhQXQrnxhnSwGY0Dt9obAtpMl89DWTMUdjyAvSDS7at67q0vlRUoBRMEH20TOr1lFPXoo4WSukxe4lRHDZH-TL0HTLUnBegEIKjvqQ"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Medu Vada</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$5.50</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Crispy exterior donut-shaped savory fritters made from seasoned urad dal batter.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Medu Vada')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 4 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Meals" data-diet="veg" data-name="mini meals">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="South Indian mini meals served in brass bowls on a banana leaf featuring rice, sambar, rasam, kootu, and payasam." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIT7iBYmYDwa-59BcxKXSi7ZE3DQKDlSTJg23rbxhjA0enawfI2mJOJjarXi5bHDPpdWVVHztdcwGUBwaQAMsAqz68EPcp_Y9rQnj3puxXekO37J12CUUHsAfxpLLYJ_ipOaRwyaFA6WD6pH21GPTF3uLFpcPw1VWu6s1PPGctsVnyI2SHCzaRTBQzE2OzgvsAjOTR-vtfEkCw6n0BjdOmC3XUoi2bcHdcPMpU-yk"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Mini Meals</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$12.00</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">A wholesome curation of rice, sambar, rasam, poriyal, curd, and a sweet accompaniment.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Mini Meals')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 5 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Meals" data-diet="non-veg" data-name="south indian thali">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Grand South Indian non-veg thali with chicken chettinad, mutton pepper fry, rice, appam, and desserts on a large banana leaf." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2vPVvTJ25QZivFDv2eZqmzUqyz6PlWzctTzU3P7oBqg_D2RZZ0nHkFbp3Og5nmlZj4ZpFkIGNXwLfP_rhjeKZP9L4so_vSTqXzRcI_U1ntWFXTWeLiDo9_sQ6xxBVPaCxVpnqwJ26z36JkGH-1cTyIIqGHfVnl32665xkrQOldZXD0IjGVi56HwYXi7iIuIJ1DA4-Akth01tkazEdbRjOKMfSxFHr2lpcMumjs2I"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+<span class="text-label-sm text-on-surface">Non-Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">South Indian Thali</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$18.50</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">An extravagant feast featuring regional curries, chicken chettinad, rice, breads, and seasonal dessert.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('South Indian Thali')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 6 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Snacks" data-diet="veg" data-name="paniyaram">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Golden crisp kuzhi paniyaram dumplings piled on a rustic ceramic plate with spicy tomato chutney." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSDZkiU17oQyzQS_N94TE2D_DyLt5Lb1UVhXGtiGasm5L8OHPwHeuqw9tIK6cdnwaz66UYqkpaRLdqYDapQXaDQtjl8P0jfFCM4LDszYEWDITVUaw4L1CVjL51z_Hs0B4JkH7FpMzPPoESlpxaaIWdhyM8bIhCZibfTz4HGvwngVqv6gQe7KDzmdITZOKkpF4FyZzMfmldqwuL5nrzLQVrhli3IOfOQM5g_AXamz4"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Paniyaram</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$7.00</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Crispy outside, soft inside dumplings made from seasoned idli batter cooked in a cast iron skillet.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Paniyaram')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 7 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Snacks" data-diet="veg" data-name="bonda">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Mysore bonda deep fried fritters served hot with coconut chutney on a wooden serving tray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJMP8nAwk-tholW-VHuZ2VoZCyPXUlFdStyxsp8sQN_H55qRwhLrYM5wmGg7qlJ7woCQ3C0RgQGDua6WjnpE4K9eeSA814ecjSvpQauYVP-FpKwbCsMhdF5B044jkrfP1iYhNXuBSqueu7TOQHxjFjPodM-lG8CV4EGLnM04aCKGOVe7gw4c2Cm4plRVbjNllLdc4sFUpXjN_mT7JtCAeOdVuoX5yRriRiQZwOaS0"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Bonda</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$5.00</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Spiced potato or lentil dumplings coated in gram flour batter and deep-fried to golden perfection.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Bonda')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 8 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Beverages" data-diet="veg" data-name="filter coffee">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Traditional South Indian brass dabarah and tumbler set with frothy authentic filter coffee, steam rising against dark moody background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoOJCVqLET1xeP9Brd8mU9YuSCWif-bSuwDIgY_00uv-9Uy1UuDjpwcSu3MLXcdJW_QhMSNRoKjz3GHkiTLJmDTXNq0wD9dACAg4SxHb1nB-PshUaQdB_JUfvhF4LgQn1gyBxTeOmJNeW6F3ZKI1C7515Ep31aZVI_sT1aKxnLJo4no8QMt--dysbZOeC1y0HWqRAjldX7cGBty0qrdtmwOIAu4DIPBrjQKqZQxkY"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Filter Coffee</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$4.00</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Authentic frothy South Indian decoction coffee brewed with chicory and boiled milk.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Filter Coffee')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+<!-- Dish 9 -->
+<div class="dish-card bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="Beverages" data-diet="veg" data-name="badam milk">
+<div class="h-56 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Warm saffron infused badam milk garnished with crushed pistachios and almonds in a traditional glass tumbler." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWToAk_XxkVDUJyJWaIEDeOGPSK9gVSAviJXc8GRwcHXqzRnZGzn5AH5ejtXyHxfkmRTqJoHZGaCSZ2OxWuNwc4zJWVK7O_IXb1VFRQFa-sjqN6yFJK3ZuUpHwywp5Kpxp4KkVVUJJ5kFjWatmtZ3ixGvdcTIsOzDHl9Tumv7X-juofagD_CB39g7poObzDN67thMGRlymO6wRgb3lx7nNIkzeCy8MyWPwqUy5SKc"/>
+<div class="absolute top-3 right-3 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+<span class="text-label-sm text-on-surface">Veg</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Badam Milk</h3>
+<span class="text-headline-sm font-headline-sm text-secondary">$5.00</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Rich, creamy almond milk flavored with cardamom, saffron, and crushed nuts.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center justify-center gap-space-sm" onclick="addToOrder('Badam Milk')">
+<span class="material-symbols-outlined text-[16px]">add</span> Add to order
+          </button>
+</div>
+</div>
+</div>
+<!-- Note under grid -->
+<div class="mt-space-xl text-center">
+<p class="text-body-sm text-on-tertiary-container italic">Prices may change. Please confirm by phone.</p>
+</div>
+</section>
+<!-- Sticky Bottom Bar "Call to order" -->
+<div class="fixed bottom-0 left-0 w-full bg-[#1E1410] text-white z-40 py-space-md px-gutter shadow-2xl flex items-center justify-between border-t border-[#32302f]">
+<div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[#F28C28] text-[24px]">phone_in_talk</span>
+<div>
+<h4 class="text-headline-sm font-headline-sm">Ready to place your order?</h4>
+<p class="text-body-sm text-on-tertiary-container">Call us directly for prompt packaging and pickup.</p>
+</div>
+</div>
+<a class="bg-[#F28C28] text-[#1E1410] px-space-lg py-space-sm rounded-lg font-label-md hover:opacity-90 transition-opacity flex items-center gap-space-sm text-body-md font-bold" href="tel:5551234567">
+<span>Call (555) 123-4567</span>
+</a>
+</div>
+</div>
+<script>
+    let currentCategory = 'Breakfast';
+    let currentDiet = 'all';
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if(btn.dataset.category === cat) {
+          btn.className = 'cat-btn px-space-md py-space-sm rounded-full text-label-md transition-all bg-primary text-on-primary shadow-sm';
+        } else {
+          btn.className = 'cat-btn px-space-md py-space-sm rounded-full text-label-md transition-all bg-surface-container hover:bg-surface-container-high text-on-surface';
+        }
+      });
+      applyFilters();
+    }
+
+    function setDietFilter(diet) {
+      currentDiet = diet;
+      ['all', 'veg', 'non-veg'].forEach(d => {
+        const btn = document.getElementById(`diet-${d}`);
+        if(d === diet) {
+          btn.className = 'px-3 py-1 rounded-lg text-label-sm bg-primary text-on-primary transition-all flex items-center gap-1';
+        } else {
+          btn.className = 'px-3 py-1 rounded-lg text-label-sm text-on-surface hover:bg-surface-container-high transition-all flex items-center gap-1';
+        }
+      });
+      applyFilters();
+    }
+
+    function filterDishes() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('menuSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('.dish-card');
+      
+      cards.forEach(card => {
+        const cat = card.dataset.category;
+        const diet = card.dataset.diet;
+        const name = card.dataset.name;
+        
+        const matchCategory = (cat === currentCategory);
+        const matchDiet = (currentDiet === 'all' || diet === currentDiet);
+        const matchSearch = name.includes(query);
+
+        if(matchCategory && matchDiet && matchSearch) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function addToOrder(dishName) {
+      alert(`Added ${dishName} to your order inquiry! Please call us at (555) 123-4567 to finalize.`);
+    }
+
+    // Initialize initial filter view
+    applyFilters();
+  </script>
+</div></main><footer class="w-full bg-[#1E1410] text-white py-space-xl"><div class="max-w-7xl mx-auto px-gutter grid grid-cols-1 md:grid-cols-4 gap-space-lg"><div class="flex flex-col gap-space-sm"><h3 class="text-headline-sm font-headline-sm">Your Business Name</h3><p class="text-body-sm text-on-tertiary-container">Authentic culinary experiences crafted with passion.</p></div><div class="flex flex-col gap-space-sm"><h4 class="text-label-md font-label-md uppercase text-secondary-fixed-dim">Location &amp; Contact</h4><p class="text-body-sm text-on-tertiary-container">123 Culinary Ave, Foodville, FC 12345</p><p class="text-body-sm text-on-tertiary-container">(555) 123-4567</p></div><div class="flex flex-col gap-space-sm"><h4 class="text-label-md font-label-md uppercase text-secondary-fixed-dim">Opening Hours</h4><p class="text-body-sm text-on-tertiary-container">Mon - Thu: 11am - 10pm</p><p class="text-body-sm text-on-tertiary-container">Fri - Sun: 10am - 11pm</p></div><div class="flex flex-col gap-space-sm"><h4 class="text-label-md font-label-md uppercase text-secondary-fixed-dim">Connect</h4><div class="flex gap-space-md text-on-tertiary-container"><span class="material-symbols-outlined hover:text-white cursor-pointer">public</span><span class="material-symbols-outlined hover:text-white cursor-pointer">share</span><span class="material-symbols-outlined hover:text-white cursor-pointer">photo_camera</span></div><p class="text-label-sm text-on-tertiary-container mt-space-md">Built with Pinsite</p></div></div></footer></body></html>
