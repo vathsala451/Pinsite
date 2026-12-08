@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { eq } from "drizzle-orm";
 import { cookies } from "next/headers";
-import { dataDir, db } from "@/lib/db";
+import { dataDir, db, ensureDbReady } from "@/lib/db";
 import { users, type UserRow } from "@/lib/db/schema";
 
 export const SESSION_COOKIE = "pinsite_session";
@@ -32,7 +32,14 @@ function getSecret(): string {
     // fall through and create
   }
   cachedSecret = crypto.randomBytes(32).toString("hex");
-  fs.writeFileSync(file, cachedSecret, { mode: 0o600 });
+  try {
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+    fs.writeFileSync(file, cachedSecret, { mode: 0o600 });
+  } catch {
+    // On read-only serverless hosts, AUTH_SECRET env var should be configured.
+  }
   return cachedSecret;
 }
 
@@ -112,6 +119,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
   const token = store.get(SESSION_COOKIE)?.value;
   const payload = verifyPayload<{ uid?: string }>(token);
   if (!payload?.uid) return null;
+  await ensureDbReady();
   const rows = await db
     .select({
       id: users.id,

@@ -1,6 +1,8 @@
 import crypto from "node:crypto";
 import { and, eq } from "drizzle-orm";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+
+export const maxDuration = 60;
 import { generateWebsiteConfig } from "@/lib/ai/generate";
 import { requireApiUser } from "@/lib/auth/guards";
 import { checkGenerationAllowed, recordGeneration } from "@/lib/auth/limits";
@@ -119,7 +121,7 @@ export async function POST(request: Request) {
         { status: 404 }
       );
     }
-    void runGenerationJob(job.id, job.placeId, user.id, job.template);
+    after(() => runGenerationJob(job.id, job.placeId, user.id, job.template));
     return NextResponse.json({ ok: true, jobId: job.id });
   }
 
@@ -159,7 +161,7 @@ export async function POST(request: Request) {
     createdAt: Date.now(),
   });
 
-  void runGenerationJob(jobId, placeId, user.id, template);
+  after(() => runGenerationJob(jobId, placeId, user.id, template));
 
   return NextResponse.json({ ok: true, jobId });
 }

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import type { WebsiteConfig } from "@/lib/ai/schema";
-import { db } from "@/lib/db";
+import { db, ensureDbReady } from "@/lib/db";
 import { places, sites } from "@/lib/db/schema";
 import { getEnvStatus } from "@/lib/env";
 import { PLACE_CACHE_TTL_MS } from "@/lib/places/config";
@@ -9,6 +9,7 @@ import { getPlaceDetails } from "@/lib/places/details";
 import type { PlaceDetails } from "@/lib/places/types";
 
 export async function loadSiteBySlug(slug: string, allowDraft: boolean) {
+  await ensureDbReady();
   const rows = await db
     .select()
     .from(sites)

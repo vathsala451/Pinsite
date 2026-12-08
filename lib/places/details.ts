@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { db } from "@/lib/db";
+import { db, ensureDbReady } from "@/lib/db";
 import { places } from "@/lib/db/schema";
 import { extractAmenityFlags, mapPlaceCategory } from "./category";
 import {
@@ -46,6 +46,7 @@ export async function getPlaceDetails(
   if (!cleanId) {
     throw new PlaceDetailsError("placeId is required.", "INVALID_PLACE_ID", 400);
   }
+  await ensureDbReady();
 
   const now = Date.now();
   const existing = await db

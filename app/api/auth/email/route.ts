@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
-import { db } from "@/lib/db";
+import { db, ensureDbReady } from "@/lib/db";
 import { sites, users } from "@/lib/db/schema";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +31,7 @@ const SignUpSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  await ensureDbReady();
   const body = (await request.json().catch(() => null)) as Record<
     string,
     unknown

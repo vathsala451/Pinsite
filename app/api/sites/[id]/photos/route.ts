@@ -7,6 +7,11 @@ import type { WebsiteConfig } from "@/lib/ai/schema";
 import { getOwnedSite, requireApiUser, siteNotFound } from "@/lib/auth/guards";
 import { dataDir, db } from "@/lib/db";
 import { sites } from "@/lib/db/schema";
+import {
+  deleteFromSupabaseStorageByUrl,
+  getSupabaseStorageConfig,
+  uploadToSupabaseStorage,
+} from "@/lib/storage/supabase";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_UPLOADED_PHOTOS = 10;
@@ -69,13 +74,17 @@ export async function POST(
     );
   }
 
+  const supabaseStorage = getSupabaseStorageConfig();
   const uploadDir = path.join(dataDir, "uploads", id);
-  fs.mkdirSync(uploadDir, { recursive: true });
+  if (!supabaseStorage) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+  }
 
   const added: Array<{ url: string; caption?: string }> = [];
 
   for (const file of files) {
-    const ext = ALLOWED_TYPES[file.type.toLowerCase()];
+    const mime = file.type.toLowerCase();
+    const ext = ALLOWED_TYPES[mime];
     if (!ext) {
       return NextResponse.json(
         {
@@ -94,13 +103,22 @@ export async function POST(
     }
 
     const filename = `${crypto.randomUUID()}.${ext}`;
-    const destPath = path.join(uploadDir, filename);
     const bytes = Buffer.from(await file.arrayBuffer());
-    fs.writeFileSync(destPath, bytes);
 
-    added.push({
-      url: `/api/uploads/${id}/${filename}`,
-    });
+    if (supabaseStorage) {
+      const publicUrl = await uploadToSupabaseStorage({
+        objectPath: `${id}/${filename}`,
+        contentType: mime || "image/jpeg",
+        bytes,
+      });
+      added.push({ url: publicUrl });
+    } else {
+      const destPath = path.join(uploadDir, filename);
+      fs.writeFileSync(destPath, bytes);
+      added.push({
+        url: `/api/uploads/${id}/${filename}`,
+      });
+    }
   }
 
   const uploadedUrl = added[0]?.url;
@@ -227,13 +245,17 @@ export async function DELETE(
       nextServices.some((s) => s.photoUrl === urlParam));
 
   const prefix = `/api/uploads/${id}/`;
-  if (!stillReferenced && urlParam.startsWith(prefix)) {
-    const filename = urlParam.slice(prefix.length);
-    if (/^[a-zA-Z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(filename)) {
-      const targetPath = path.join(dataDir, "uploads", id, filename);
-      if (fs.existsSync(targetPath)) {
-        fs.unlinkSync(targetPath);
+  if (!stillReferenced && urlParam) {
+    if (urlParam.startsWith(prefix)) {
+      const filename = urlParam.slice(prefix.length);
+      if (/^[a-zA-Z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(filename)) {
+        const targetPath = path.join(dataDir, "uploads", id, filename);
+        if (fs.existsSync(targetPath)) {
+          fs.unlinkSync(targetPath);
+        }
       }
+    } else {
+      await deleteFromSupabaseStorageByUrl(urlParam);
     }
   }
 

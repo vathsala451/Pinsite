@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { count, eq, isNull, sql } from "drizzle-orm";
-import { db } from "@/lib/db";
+import { db, ensureDbReady } from "@/lib/db";
 import { sites, users } from "@/lib/db/schema";
 
 export function getAppUrl(): string {
@@ -108,6 +108,7 @@ export async function upsertGoogleUser(profile: {
   name: string | null;
   picture: string | null;
 }): Promise<string> {
+  await ensureDbReady();
   const now = Date.now();
   const existing = await db
     .select()

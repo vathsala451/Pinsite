@@ -39,9 +39,9 @@ export async function getUsage(userId: string): Promise<UsageSummary> {
       )
     );
   return {
-    sites: { used: siteRow?.n ?? 0, limit: limits.maxSites },
+    sites: { used: Number(siteRow?.n ?? 0), limit: limits.maxSites },
     generationsToday: {
-      used: genRow?.n ?? 0,
+      used: Number(genRow?.n ?? 0),
       limit: limits.maxGenerationsPerDay,
     },
   };
