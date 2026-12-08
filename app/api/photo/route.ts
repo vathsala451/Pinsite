@@ -1,6 +1,54 @@
 import { NextResponse } from "next/server";
 
 const PHOTO_NAME_REGEX = /^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/;
+const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const MAX_CACHE_ENTRIES = 60;
+
+interface CachedPhoto {
+  bytes: ArrayBuffer;
+  contentType: string;
+  cachedAt: number;
+}
+
+const photoCache = new Map<string, CachedPhoto>();
+const inflightRequests = new Map<string, Promise<CachedPhoto | { status: number }>>();
+
+function setCachedPhoto(key: string, value: CachedPhoto) {
+  if (photoCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = photoCache.keys().next().value;
+    if (oldestKey) photoCache.delete(oldestKey);
+  }
+  photoCache.set(key, value);
+}
+
+async function fetchPlacePhoto(
+  upstreamUrl: string,
+  apiKey: string
+): Promise<CachedPhoto | { status: number }> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const upstreamRes = await fetch(upstreamUrl, {
+      headers: {
+        "X-Goog-Api-Key": apiKey,
+      },
+      redirect: "follow",
+    });
+
+    if (upstreamRes.ok) {
+      const contentType =
+        upstreamRes.headers.get("content-type") || "image/jpeg";
+      const bytes = await upstreamRes.arrayBuffer();
+      return { bytes, contentType, cachedAt: Date.now() };
+    }
+
+    if (upstreamRes.status === 429 && attempt === 0) {
+      await new Promise((r) => setTimeout(r, 400));
+      continue;
+    }
+
+    return { status: upstreamRes.status };
+  }
+  return { status: 502 };
+}
 
 export async function GET(request: Request) {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
@@ -33,33 +81,46 @@ export async function GET(request: Request) {
     );
   }
 
+  const cacheKey = `${name}:${maxWidthPx}`;
+  const cached = photoCache.get(cacheKey);
+  if (cached && Date.now() - cached.cachedAt < CACHE_TTL_MS) {
+    return new NextResponse(cached.bytes, {
+      status: 200,
+      headers: {
+        "Content-Type": cached.contentType,
+        "Cache-Control": "public, max-age=86400, s-maxage=86400",
+      },
+    });
+  }
+
   const upstreamUrl = `https://places.googleapis.com/v1/${name}/media?maxWidthPx=${maxWidthPx}`;
 
-  const upstreamRes = await fetch(upstreamUrl, {
-    headers: {
-      "X-Goog-Api-Key": apiKey,
-    },
-    redirect: "follow",
-  });
+  let pending = inflightRequests.get(cacheKey);
+  if (!pending) {
+    pending = fetchPlacePhoto(upstreamUrl, apiKey).finally(() => {
+      inflightRequests.delete(cacheKey);
+    });
+    inflightRequests.set(cacheKey, pending);
+  }
 
-  if (!upstreamRes.ok) {
+  const result = await pending;
+  if ("status" in result) {
     return NextResponse.json(
       {
         ok: false,
         code: "PHOTO_FETCH_FAILED",
-        error: `Google Places Photo request failed (${upstreamRes.status}).`,
+        error: `Google Places Photo request failed (${result.status}).`,
       },
-      { status: upstreamRes.status === 404 ? 404 : 502 }
+      { status: result.status === 404 ? 404 : 502 }
     );
   }
 
-  const contentType = upstreamRes.headers.get("content-type") || "image/jpeg";
-  const arrayBuffer = await upstreamRes.arrayBuffer();
+  setCachedPhoto(cacheKey, result);
 
-  return new NextResponse(arrayBuffer, {
+  return new NextResponse(result.bytes, {
     status: 200,
     headers: {
-      "Content-Type": contentType,
+      "Content-Type": result.contentType,
       "Cache-Control": "public, max-age=86400, s-maxage=86400",
     },
   });
