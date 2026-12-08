@@ -193,12 +193,19 @@ function createSqliteDb(): PostgresJsDatabase<typeof pgSchema> {
 let pgClient: postgres.Sql | null = null;
 
 function createPostgresDb(): PostgresJsDatabase<typeof pgSchema> {
-  // prepare: false is required for Supabase Transaction Pooler (port 6543)
+  // prepare: false is required for Supabase Transaction Pooler (port 6543).
+  // Short idle_timeout closes idle sockets before Supavisor resets them (ECONNRESET).
+  const isLocalHost =
+    databaseUrl.includes("localhost") || databaseUrl.includes("127.0.0.1");
   const client =
     globalThis.__pinsitePgClient ??
     postgres(databaseUrl, {
       prepare: false,
       max: 5,
+      idle_timeout: 20,
+      max_lifetime: 60 * 5,
+      connect_timeout: 15,
+      ...(isLocalHost ? {} : { ssl: "require" }),
     });
   if (process.env.NODE_ENV !== "production") {
     globalThis.__pinsitePgClient = client;
@@ -212,6 +219,11 @@ export async function ensureDbReady(): Promise<void> {
   if (!globalThis.__pinsitePgReady) {
     globalThis.__pinsitePgReady = (async () => {
       const sql = pgClient!;
+      const existing = await sql<Array<{ reg: string | null }>>`
+        SELECT to_regclass('public.sites') AS reg
+      `;
+      if (existing[0]?.reg) return;
+
       await sql`
         CREATE TABLE IF NOT EXISTS places (
           place_id TEXT PRIMARY KEY,
