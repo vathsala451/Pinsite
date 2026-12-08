@@ -184,38 +184,174 @@ export function parseGoogleMapsUrl(urlStr: string): ParsedMapsInput {
   };
 }
 
+const REDIRECT_BROWSER_HEADERS = {
+  "User-Agent":
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  Accept:
+    "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "en-US,en;q=0.9",
+};
+
+function unwrapConsentUrl(urlStr: string): string {
+  try {
+    const parsed = new URL(urlStr);
+    if (parsed.hostname === "consent.google.com") {
+      const cont = parsed.searchParams.get("continue");
+      if (cont) return cont;
+    }
+  } catch {
+    // ignore URL parse failure
+  }
+  return urlStr;
+}
+
+function extractMapsTargetFromHtml(html: string, baseUrl: string): string | null {
+  const candidates = [
+    html.match(/<meta[^>]+http-equiv=["']?refresh["']?[^>]+content=["'][^"']*url=([^"'\s>]+)/i)?.[1],
+    html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i)?.[1],
+    html.match(/https:\/\/(?:www|maps)\.google\.[a-z.]+\/maps\/[^\s"'<>]+/i)?.[0],
+  ];
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const unescaped = raw.replace(/&amp;/g, "&").trim();
+    try {
+      const resolved = unwrapConsentUrl(new URL(unescaped, baseUrl).toString());
+      if (isGoogleMapsUrl(resolved) && !isShortMapsHost(resolved)) {
+        return resolved;
+      }
+    } catch {
+      // ignore invalid URL
+    }
+  }
+  return null;
+}
+
+async function fetchHopViaPublicDns(urlStr: string): Promise<{
+  status: number;
+  location: string | null;
+  body: string;
+} | null> {
+  const target = new URL(urlStr);
+  if (target.protocol !== "https:") return null;
+
+  const [{ Resolver }, https] = await Promise.all([
+    import("node:dns/promises"),
+    import("node:https"),
+  ]);
+
+  const resolver = new Resolver();
+  resolver.setServers(["8.8.8.8", "1.1.1.1"]);
+  const ips = await resolver.resolve4(target.hostname).catch(() => []);
+  if (ips.length === 0) return null;
+
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      {
+        hostname: ips[0],
+        port: target.port ? Number(target.port) : 443,
+        path: `${target.pathname}${target.search}`,
+        method: "GET",
+        servername: target.hostname,
+        headers: {
+          ...REDIRECT_BROWSER_HEADERS,
+          Host: target.host,
+        },
+        timeout: 4500,
+      },
+      (res) => {
+        const status = res.statusCode ?? 0;
+        const locHeader = res.headers.location;
+        const location = Array.isArray(locHeader) ? locHeader[0] ?? null : locHeader ?? null;
+        if (status >= 300 && status < 400) {
+          res.resume();
+          resolve({ status, location, body: "" });
+          return;
+        }
+        const chunks: Buffer[] = [];
+        let total = 0;
+        res.on("data", (chunk: Buffer) => {
+          if (total < 32768) {
+            chunks.push(chunk);
+            total += chunk.length;
+          }
+        });
+        res.on("end", () => {
+          resolve({
+            status,
+            location,
+            body: Buffer.concat(chunks).toString("utf8"),
+          });
+        });
+      }
+    );
+    req.on("timeout", () => req.destroy(new Error("Public DNS redirect lookup timed out.")));
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+async function readRedirectHop(
+  current: string,
+  fetchImpl: typeof fetch
+): Promise<{ status: number; location: string | null; body: string }> {
+  const controller = fetchImpl === fetch ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+  try {
+    const res = await fetchImpl(current, {
+      method: "GET",
+      redirect: "manual",
+      headers: REDIRECT_BROWSER_HEADERS,
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+    const location = res.headers.get("location");
+    const body =
+      res.status >= 200 && res.status < 300 && isShortMapsHost(current)
+        ? await res.text().catch(() => "")
+        : "";
+    return { status: res.status, location, body };
+  } catch (err) {
+    if (fetchImpl !== fetch) throw err;
+    const fallback = await fetchHopViaPublicDns(current).catch(() => null);
+    if (fallback) return fallback;
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 export async function expandMapsRedirect(
   urlStr: string,
   fetchImpl: typeof fetch = fetch
 ): Promise<string> {
   let current = urlStr.trim();
   for (let hop = 0; hop < 8; hop++) {
-    const res = await fetchImpl(current, {
-      method: "GET",
-      redirect: "manual",
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        Accept:
-          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9",
-      },
-    });
-    const location = res.headers.get("location");
-    if (res.status >= 300 && res.status < 400 && location) {
-      let nextUrl = new URL(location, current).toString();
-      try {
-        const parsedNext = new URL(nextUrl);
-        if (parsedNext.hostname === "consent.google.com") {
-          const cont = parsedNext.searchParams.get("continue");
-          if (cont) nextUrl = cont;
+    if (hop > 0 && !isShortMapsHost(current)) {
+      const unwrapped = unwrapConsentUrl(current);
+      if (!isShortMapsHost(unwrapped)) {
+        try {
+          if (new URL(unwrapped).hostname !== "consent.google.com") {
+            return unwrapped;
+          }
+        } catch {
+          return unwrapped;
         }
-      } catch {
-        // ignore URL parse failure
       }
-      current = nextUrl;
+    }
+
+    const { status, location, body } = await readRedirectHop(current, fetchImpl);
+    if (status >= 300 && status < 400 && location) {
+      current = unwrapConsentUrl(new URL(location, current).toString());
       continue;
     }
+
+    if (isShortMapsHost(current) && body) {
+      const embeddedTarget = extractMapsTargetFromHtml(body, current);
+      if (embeddedTarget) {
+        current = embeddedTarget;
+        continue;
+      }
+    }
+
     return current;
   }
   return current;
@@ -341,15 +477,24 @@ export async function resolvePlaceQuery(
   let parsed: ParsedMapsInput;
   if (isGoogleMapsUrl(input)) {
     let workingUrl = input;
+    let expandErrorMessage: string | null = null;
     if (
       isShortMapsHost(input) ||
       (/[?&]cid=\d+/.test(input) && !/\/maps\/place\//.test(input))
     ) {
       try {
         workingUrl = await expandMapsRedirect(input, fetchImpl);
-      } catch {
+      } catch (err) {
         workingUrl = input;
+        expandErrorMessage = err instanceof Error ? err.message : "Failed to expand short link.";
       }
+    }
+    if (isShortMapsHost(workingUrl)) {
+      throw new ResolveError(
+        `Could not expand that short Google Maps link (${expandErrorMessage || "short link redirect blocked or unavailable"}). Open the link in your browser, copy the full google.com/maps/place/... URL from the address bar, or search by business name and city.`,
+        "UPSTREAM_ERROR",
+        502
+      );
     }
     parsed = parseGoogleMapsUrl(workingUrl);
     parsed.raw = input;

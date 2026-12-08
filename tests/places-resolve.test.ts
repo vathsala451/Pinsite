@@ -192,6 +192,37 @@ test("resolvePlaceQuery returns clear errors for empty input, missing key, not f
     (err: unknown) =>
       err instanceof ResolveError && err.code === "CID_UNSUPPORTED"
   );
+
+  await assert.rejects(
+    () =>
+      resolvePlaceQuery("https://maps.app.goo.gl/blocked123", {
+        apiKey: "test-key",
+        fetchImpl: async () => {
+          throw new Error("Connect timeout");
+        },
+      }),
+    (err: unknown) =>
+      err instanceof ResolveError &&
+      err.code === "UPSTREAM_ERROR" &&
+      err.message.includes("Could not expand that short Google Maps link")
+  );
+});
+
+test("expandMapsRedirect extracts target from 200 HTML meta-refresh on short hosts", async () => {
+  const htmlFetch: typeof fetch = async () =>
+    new Response(
+      '<html><head><meta http-equiv="refresh" content="0;url=https://www.google.com/maps/place/Harsha+The+Fern+Shivamogga/@13.9483898,75.5316392,845m/data=!3m1!1e3"></head></html>',
+      { status: 200, headers: { "Content-Type": "text/html" } }
+    );
+
+  const expanded = await expandMapsRedirect(
+    "https://maps.app.goo.gl/RGviARVFDuyATdti9",
+    htmlFetch
+  );
+  assert.equal(
+    expanded,
+    "https://www.google.com/maps/place/Harsha+The+Fern+Shivamogga/@13.9483898,75.5316392,845m/data=!3m1!1e3"
+  );
 });
 
 test("category mapper maps all 8 categories accurately", () => {
